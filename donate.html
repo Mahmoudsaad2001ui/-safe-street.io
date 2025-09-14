@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التبرع - شارع آمن</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>شارع آمن</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="new_report.html">تقديم بلاغ</a></li>
+                    <li><a href="reports.html">بلاغاتي  </a></li>
+                    <li><a href="donate.html" class="active">التبرع</a></li>
+                    <li><a href="education.html">التعليم الرقمي</a></li>
+                    <li><a href="about.html">عن المبادرة</a></li>
+                    <li><a href="login.html" class="login-btn">تسجيل الدخول</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="donate-hero">
+        <div class="container">
+            <h1>تبرعك ينقذ حياة</h1>
+            <p>كل تبرع يساعد في إنقاذ طفل من الشارع وتوفير مأوى، تعليم ورعاية صحية له</p>
+        </div>
+    </section>
+
+    <section class="donation-options">
+        <div class="container">
+            <div class="donation-tabs">
+                <button class="tab-btn active" onclick="openTab('one-time')">تبرع مرة واحدة</button>
+                <button class="tab-btn" onclick="openTab('monthly')">تبرع شهري</button>
+                <button class="tab-btn" onclick="openTab('specific')">تبرع لمشروع محدد</button>
+            </div>
+
+            <div class="tab-content active" id="one-time">
+                <h2>تبرع مرة واحدة</h2>
+                <div class="amount-options">
+                    <div class="amount-option" onclick="selectAmount(100)">
+                        <h3>100 ج.م</h3>
+                        <p>وجبة غذاء لطفل لمدة أسبوع</p>
+                    </div>
+                    <div class="amount-option" onclick="selectAmount(250)">
+                        <h3>250 ج.م</h3>
+                        <p>مستلزمات نظافة شخصية لشهر</p>
+                    </div>
+                    <div class="amount-option" onclick="selectAmount(500)">
+                        <h3>500 ج.م</h3>
+                        <p>زي مدرسي وحقيبة كتب</p>
+                    </div>
+                    <div class="amount-option" onclick="selectAmount(1000)">
+                        <h3>1000 ج.م</h3>
+                        <p>رعاية طبية شهرية لطفل</p>
+                    </div>
+                    <div class="amount-option custom-amount" onclick="focusCustomAmount()">
+                        <h3>مبلغ آخر</h3>
+                        <input type="number" id="customAmount" placeholder="أدخل المبلغ">
+                        <span>ج.م</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h3>طريقة الدفع</h3>
+                    <div class="method-options">
+                        <div class="method-option active" onclick="selectPaymentMethod('credit-card')">
+                            <i class="far fa-credit-card"></i>
+                            <span>بطاقة ائتمان/خصم</span>
+                        </div>
+                        <div class="method-option" onclick="selectPaymentMethod('fawry')">
+                            <img src="image/fawry.jpeg" alt="فوري">
+                            <span>فوري</span>
+                        </div>
+                        <div class="method-option" onclick="selectPaymentMethod('vodafone-cash')">
+                            <img src="image/Vodafon cash.jpg" alt="فودافون كاش">
+                            <span>فودافون كاش</span>
+                        </div>
+                        <div class="method-option" onclick="selectPaymentMethod('instapay')">
+                            <img src="image/instpay.jpg" alt="انستاباي">
+                            <span>انستاباي</span>
+                        </div>
+                        <div class="method-option" onclick="selectPaymentMethod('bank-transfer')">
+                            <i class="fas fa-university"></i>
+                            <span>تحويل بنكي</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-details" id="credit-card-details">
+                        <div class="form-group">
+                            <label for="card-number">رقم البطاقة</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry">تاريخ الانتهاء</label>
+                                <input type="text" id="card-expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv">CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">اسم حامل البطاقة</label>
+                            <input type="text" id="card-name" placeholder="كما هو مدون على البطاقة">
+                        </div>
+                    </div>
+
+                    <div class="payment-details" id="fawry-details" style="display: none;">
+                        <p>سيتم تحويلك إلى صفحة فوري لإتمام عملية الدفع</p>
+                        <p>أو يمكنك الدفع باستخدام كود فوري: <strong>8989</strong></p>
+                    </div>
+
+                    <div class="payment-details" id="vodafone-cash-details" style="display: none;">
+                        <p>الدفع عبر فودافون كاش على الرقم: <strong>01003728519</strong></p>
+                        <p>أو مسح الكود التالي:</p>
+                        <img src="image/myqrcode_11204.jpg" alt="كود فودافون كاش" class="qr-code">
+                    </div>
+
+                    <div class="payment-details" id="instapay-details" style="display: none;">
+                        <p>الدفع عبر انستاباي على الرقم: <strong>0100 123 4567</strong></p>
+                        <p>أو مسح الكود التالي:</p>
+                        <img src="image/This_Is_Number_.jpg" alt="كود انستاباي" class="qr-code">
+                    </div>
+
+                    <div class="payment-details" id="bank-transfer-details" style="display: none;">
+                        <p>بيانات الحساب البنكي:</p>
+                        <ul class="bank-info">
+                            <li>اسم البنك: <strong>بنك مصر</strong></li>
+                            <li>اسم الحساب: <strong>شارع آمن - رعاية أطفال الشوارع</strong></li>
+                            <li>رقم الحساب: <strong>1234 5678 9012 3456</strong></li>
+                            <li>IBAN: <strong>EG380001234567890123456</strong></li>
+                            <li>SWIFT: <strong>BMISEGCX</strong></li>
+                        </ul>
+                        <p>يرجى إرسال صورة التحويل إلى info@safe-street.org</p>
+                    </div>
+                </div>
+
+                <div class="donor-info">
+                    <h3>معلومات المتبرع</h3>
+                    <div class="form-group">
+                        <label for="donor-name">الاسم بالكامل</label>
+                        <input type="text" id="donor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor-email">البريد الإلكتروني</label>
+                        <input type="email" id="donor-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor-phone">رقم الهاتف</label>
+                        <input type="tel" id="donor-phone" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="receive-updates" checked>
+                        <label for="receive-updates">أرغب في استلام تحديثات عن أثر تبرعي</label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="anonymous-donation">
+                        <label for="anonymous-donation">التبرع كمجهول</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn donate-btn">تبرع الآن</button>
+            </div>
+
+            <div class="tab-content" id="monthly">
+                <h2>التبرع الشهري</h2>
+                <p>بالتبرع الشهري، تصبح شريكاً دائماً في إنقاذ أطفال الشوارع وتوفير حياة كريمة لهم.</p>
+                
+                <div class="monthly-options">
+                    <div class="monthly-option" onclick="selectMonthlyAmount(200)">
+                        <h3>200 ج.م</h3>
+                        <p>شهرياً</p>
+                        <p>تغطي تكلفة التعليم الأساسي لطفل</p>
+                    </div>
+                    <div class="monthly-option" onclick="selectMonthlyAmount(500)">
+                        <h3>500 ج.م</h3>
+                        <p>شهرياً</p>
+                        <p>تغطي تكلفة الرعاية الصحية لطفل</p>
+                    </div>
+                    <div class="monthly-option" onclick="selectMonthlyAmount(1000)">
+                        <h3>1000 ج.م</h3>
+                        <p>شهرياً</p>
+                        <p>تغطي تكلفة الإقامة الكاملة لطفل</p>
+                    </div>
+                    <div class="monthly-option custom-monthly" onclick="focusCustomMonthlyAmount()">
+                        <h3>مبلغ آخر</h3>
+                        <input type="number" id="customMonthlyAmount" placeholder="أدخل المبلغ">
+                        <span>ج.م شهرياً</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h3>طريقة الدفع</h3>
+                    <p>للتبرعات الشهرية، نقتصر حالياً على الدفع ببطاقات الائتمان/الخصم:</p>
+                    
+                    <div class="method-options">
+                        <div class="method-option active">
+                            <i class="far fa-credit-card"></i>
+                            <span>بطاقة ائتمان/خصم</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-details">
+                        <div class="form-group">
+                            <label for="monthly-card-number">رقم البطاقة</label>
+                            <input type="text" id="monthly-card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="monthly-card-expiry">تاريخ الانتهاء</label>
+                                <input type="text" id="monthly-card-expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="monthly-card-cvv">CVV</label>
+                                <input type="text" id="monthly-card-cvv" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="monthly-card-name">اسم حامل البطاقة</label>
+                            <input type="text" id="monthly-card-name" placeholder="كما هو مدون على البطاقة">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donor-info">
+                    <h3>معلومات المتبرع</h3>
+                    <div class="form-group">
+                        <label for="monthly-donor-name">الاسم بالكامل</label>
+                        <input type="text" id="monthly-donor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthly-donor-email">البريد الإلكتروني</label>
+                        <input type="email" id="monthly-donor-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthly-donor-phone">رقم الهاتف</label>
+                        <input type="tel" id="monthly-donor-phone" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="monthly-receive-updates" checked>
+                        <label for="monthly-receive-updates">أرغب في استلام تقارير دورية عن أثر تبرعي</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn donate-btn">اشترك في التبرع الشهري</button>
+            </div>
+
+            <div class="tab-content" id="specific">
+                <h2>التبرع لمشروع محدد</h2>
+                <p>اختر أحد مشاريعنا لتدعمه مباشرة:</p>
+                
+                <div class="project-options">
+                    <div class="project-option active" onclick="selectProject('tablet')">
+                        <img src="image/child b 3.jpg" alt="مشروع التابلت التعليمي">
+                        <h3>التابلت التعليمي</h3>
+                        <p>تبرع بجهاز لوحي يحتوي على مناهج تعليمية تفاعلية</p>
+                        <div class="project-cost">التكلفة: 3,000 ج.م</div>
+                    </div>
+                    <div class="project-option" onclick="selectProject('shelter')">
+                        <img src="image/malga.jpg" alt="مشروع الملجأ الآمن">
+                        <h3>الملجأ الآمن</h3>
+                        <p>تبرع بتكلفة إقامة طفل لمدة شهر في ملجأ آمن</p>
+                        <div class="project-cost">التكلفة: 1,500 ج.م</div>
+                    </div>
+                    <div class="project-option" onclick="selectProject('clinic')">
+                        <img src="image/hoo.jpg" alt="مشروع العيادة المتنقلة">
+                        <h3>العيادة المتنقلة</h3>
+                        <p>تبرع بتكلفة فحص طبي وعلاج لـ 10 أطفال</p>
+                        <div class="project-cost">التكلفة: 2,500 ج.م</div>
+                    </div>
+                    <div class="project-option" onclick="selectProject('van')">
+                        <img src="image/le.jpg" alt="مشروع سيارة الإنقاذ">
+                        <h3>سيارة الإنقاذ</h3>
+                        <p>ساهم في توفير سيارة للفرق الميدانية للوصول للأطفال</p>
+                        <div class="project-cost">التكلفة: 150,000 ج.م</div>
+                    </div>
+                </div>
+
+                <div class="project-details">
+                    <div id="tablet-details" class="project-detail active">
+                        <h3>تفاصيل مشروع التابلت التعليمي</h3>
+                        <p>جهاز لوحي يحتوي على مناهج تعليمية تفاعلية مصممة خصيصاً لأطفال الشوارع لتسهيل تعليمهم وإعادة دمجهم في المدارس.</p>
+                        <ul>
+                            <li>شاشة 10 بوصة عالية الدقة</li>
+                            <li>يحتوي على مناهج من الصف الأول إلى السادس الابتدائي</li>
+                            <li>برامج تعليمية تفاعلية وألعاب تعليمية</li>
+                            <li>حافظة مقاومة للصدمات</li>
+                            <li>ضمان لمدة عام</li>
+                        </ul>
+                    </div>
+                    <div id="shelter-details" class="project-detail">
+                        <h3>تفاصيل مشروع الملجأ الآمن</h3>
+                        <p>توفير مأوى آمن لطفل الشوارع لمدة شهر كامل يشمل الإقامة، الوجبات الغذائية، الرعاية النفسية والاجتماعية.</p>
+                        <ul>
+                            <li>غرفة نوم آمنة ونظيفة</li>
+                            <li>3 وجبات غذائية متوازنة يومياً</li>
+                            <li>رعاية نفسية أسبوعية</li>
+                            <li>أنشطة ترفيهية وتعليمية</li>
+                            <li>متابعة حالة الطفل</li>
+                        </ul>
+                    </div>
+                    <div id="clinic-details" class="project-detail">
+                        <h3>تفاصيل مشروع العيادة المتنقلة</h3>
+                        <p>توفير فحوصات طبية وعلاجات أساسية لعشرة أطفال من أطفال الشوارع عبر العيادة المتنقلة.</p>
+                        <ul>
+                            <li>فحص طبي شامل</li>
+                            <li>تحاليل أساسية</li>
+                            <li>أدوية وعلاجات</li>
+                            <li>تطعيمات إذا لزم الأمر</li>
+                            <li>متابعة حالة الطفل</li>
+                        </ul>
+                    </div>
+                    <div id="van-details" class="project-detail">
+                        <h3>تفاصيل مشروع سيارة الإنقاذ</h3>
+                        <p>سيارة مجهزة للفرق الميدانية للوصول إلى أطفال الشوارع في مختلف المناطق وتقديم المساعدة الفورية.</p>
+                        <ul>
+                            <li>سيارة دفع رباعي</li>
+                            <li>مجهزة بمستلزمات الإسعافات الأولية</li>
+                            <li>تحتوي على ألعاب وهدايا لتهدئة الأطفال</li>
+                            <li>مزودة بنظام تتبع GPS</li>
+                            <li>صيانة وتأمين لمدة عام</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h3>طريقة الدفع</h3>
+                    <div class="method-options">
+                        <div class="method-option active" onclick="selectProjectPaymentMethod('credit-card')">
+                            <i class="far fa-credit-card"></i>
+                            <span>بطاقة ائتمان/خصم</span>
+                        </div>
+                        <div class="method-option" onclick="selectProjectPaymentMethod('bank-transfer')">
+                            <i class="fas fa-university"></i>
+                            <span>تحويل بنكي</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-details" id="project-credit-card-details">
+                        <div class="form-group">
+                            <label for="project-card-number">رقم البطاقة</label>
+                            <input type="text" id="project-card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="project-card-expiry">تاريخ الانتهاء</label>
+                                <input type="text" id="project-card-expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="project-card-cvv">CVV</label>
+                                <input type="text" id="project-card-cvv" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-card-name">اسم حامل البطاقة</label>
+                            <input type="text" id="project-card-name" placeholder="كما هو مدون على البطاقة">
+                        </div>
+                    </div>
+
+                    <div class="payment-details" id="project-bank-transfer-details" style="display: none;">
+                        <p>بيانات الحساب البنكي:</p>
+                        <ul class="bank-info">
+                            <li>اسم البنك: <strong>بنك مصر</strong></li>
+                            <li>اسم الحساب: <strong>شارع آمن - رعاية أطفال الشوارع</strong></li>
+                            <li>رقم الحساب: <strong>1234 5678 9012 3456</strong></li>
+                            <li>IBAN: <strong>EG380001234567890123456</strong></li>
+                            <li>SWIFT: <strong>BMISEGCX</strong></li>
+                        </ul>
+                        <p>يرجى ذكر اسم المشروع في تفاصيل التحويل</p>
+                        <p>وإرسال صورة التحويل إلى info@safe-street.org</p>
+                    </div>
+                </div>
+
+                <div class="donor-info">
+                    <h3>معلومات المتبرع</h3>
+                    <div class="form-group">
+                        <label for="project-donor-name">الاسم بالكامل</label>
+                        <input type="text" id="project-donor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-donor-email">البريد الإلكتروني</label>
+                        <input type="email" id="project-donor-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-donor-phone">رقم الهاتف</label>
+                        <input type="tel" id="project-donor-phone" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="project-receive-updates" checked>
+                        <label for="project-receive-updates">أرغب في استلام تقارير عن المشروع الذي أدعمه</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-dedication">إهداء التبرع (اختياري)</label>
+                        <input type="text" id="project-dedication" placeholder="مثال: إهداء إلى روح والدي">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn donate-btn">تبرع للمشروع</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact">
+        <div class="container">
+            <h2 class="section-title">أثر تبرعاتكم</h2>
+            <div class="impact-stories">
+                <div class="impact-story">
+                    <img src="image/success1.jpg" alt="أحمد">
+                    <div class="story-content">
+                        <h3>أحمد،9 سنوات</h3>
+                        <p>"بفضل تبرعاتكم، تم إنقاذ أحمد من العمل في ورشة مخالفة وهو الآن في الصف الثالث الابتدائي ويحلم بأن يصبح مهندساً."</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 85%;"></div>
+                            <span>85% تحسن في مستواه التعليمي</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-story">
+                    <img src="image/success2.jpg" alt="ياسمين">
+                    <div class="story-content">
+                        <h3>ياسمين، 12 سنة</h3>
+                        <p>"ياسمين كانت تعاني من سوء تغذية حاد، والآن بعد 6 أشهر في برنامجنا، أصبحت بصحة جيدة وتشارك في الأنشطة الفنية."</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 92%;"></div>
+                            <span>92% تحسن في حالتها الصحية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>شارع آمن</h3>
+                    <p>منصة إلكترونية متكاملة لرصد ورعاية أطفال الشوارع وتوفير حياة كريمة لهم عبر الشراكة مع الجمعيات الأهلية والجهات الحكومية.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="report.html">الإبلاغ عن طفل</a></li>
+                        <li><a href="donate.html">التبرع</a></li>
+                        <li><a href="education.html">التعليم الرقمي</a></li>
+                        <li><a href="about.html">عن المبادرة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 شارع التحرير، القاهرة، مصر</li>
+                        <li><i class="fas fa-phone"></i> 16000</li>
+                        <li><i class="fas fa-envelope"></i> info@safe-street.org</li>
+                    </ul>
+                </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 شارع آمن. جميع الحقوق محفوظة.</p>
+                <div class="footer-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">أسئلة شائعة</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Tab functionality
+        function openTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate selected tab
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Amount selection
+        function selectAmount(amount) {
+            document.getElementById('customAmount').value = amount;
+            document.querySelectorAll('.amount-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        function focusCustomAmount() {
+            document.getElementById('customAmount').focus();
+            document.querySelectorAll('.amount-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Monthly amount selection
+        function selectMonthlyAmount(amount) {
+            document.getElementById('customMonthlyAmount').value = amount;
+            document.querySelectorAll('.monthly-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        function focusCustomMonthlyAmount() {
+            document.getElementById('customMonthlyAmount').focus();
+            document.querySelectorAll('.monthly-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Payment method selection
+        function selectPaymentMethod(method) {
+            // Hide all payment details
+            document.querySelectorAll('.payment-details').forEach(detail => {
+                detail.style.display = 'none';
+            });
+            
+            // Deactivate all method options
+            document.querySelectorAll('.method-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Show selected payment details
+            document.getElementById(`${method}-details`).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        // Project selection
+        function selectProject(project) {
+            // Deactivate all project options
+            document.querySelectorAll('.project-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Hide all project details
+            document.querySelectorAll('.project-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Activate selected project
+            document.getElementById(`${project}-details`).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Project payment method selection
+        function selectProjectPaymentMethod(method) {
+            // Hide all payment details
+            document.querySelectorAll('.payment-details').forEach(detail => {
+                detail.style.display = 'none';
+            });
+            
+            // Deactivate all method options
+            document.querySelectorAll('.method-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Show selected payment details
+            document.getElementById(`project-${method}-details`).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        // Form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            // One-time donation form
+            document.querySelector('#one-time .donate-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                const amount = document.getElementById('customAmount').value || 0;
+                if (amount <= 0) {
+                    alert('الرجاء اختيار مبلغ التبرع');
+                    return;
+                }
+                alert(`شكراً لتبرعك بمبلغ ${amount} جنيهاً. سيتم تحويلك إلى صفحة الدفع.`);
+                // Here you would typically process the payment
+            });
+
+            // Monthly donation form
+            document.querySelector('#monthly .donate-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                const amount = document.getElementById('customMonthlyAmount').value || 0;
+                if (amount <= 0) {
+                    alert('الرجاء اختيار مبلغ التبرع الشهري');
+                    return;
+                }
+                alert(`شكراً لاشتراكك في التبرع الشهري بمبلغ ${amount} جنيهاً. سيتم تحويلك إلى صفحة الدفع.`);
+                // Here you would typically process the payment
+            });
+
+            // Project donation form
+            document.querySelector('#specific .donate-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                const project = document.querySelector('.project-option.active h3').textContent;
+                alert(`شكراً لتبرعك لمشروع ${project}. سيتم تحويلك إلى صفحة الدفع.`);
+                // Here you would typically process the payment
+            });
+        });
+    </script>
+</body>
+</html>

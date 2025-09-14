@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - شارع آمن</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>شارع آمن</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="new_report.html">تقديم بلاغ</a></li>
+                    <li><a href="reports.html">بلاغاتي  </a></li>
+                    <li><a href="donate.html">التبرع</a></li>
+                    <li><a href="education.html">التعليم الرقمي</a></li>
+                    <li><a href="about.html">عن المبادرة</a></li>
+                    <li><a href="login.html" class="login-btn active">تسجيل الدخول</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-tabs">
+                    <button class="tab-btn active" onclick="openLoginTab('login')">تسجيل الدخول</button>
+                    <button class="tab-btn" onclick="openLoginTab('register')">إنشاء حساب</button>
+                </div>
+
+                <div class="login-content active" id="login">
+                    <h2>تسجيل الدخول إلى لوحة التحكم</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">البريد الإلكتروني</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">كلمة المرور</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div class="form-options">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="remember-me">
+                                <label for="remember-me">تذكرني</label>
+                            </div>
+                            <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                        </div>
+                        <button type="submit" class="btn login-btn">تسجيل الدخول</button>
+                    </form>
+                    <div class="social-login">
+                        <p>أو تسجيل الدخول باستخدام</p>
+                        <div class="social-buttons">
+                            <button class="social-btn facebook">
+                                <i class="fab fa-facebook-f"></i> فيسبوك
+                            </button>
+                            <button class="social-btn google">
+                                <i class="fab fa-google"></i> جوجل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-content" id="register">
+                    <h2>إنشاء حساب جديد</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="register-name">الاسم بالكامل</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">البريد الإلكتروني</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">رقم الهاتف</label>
+                            <input type="tel" id="register-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">كلمة المرور</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">تأكيد كلمة المرور</label>
+                            <input type="password" id="register-confirm-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-type">نوع الحساب</label>
+                            <select id="register-type" required>
+                                <option value="">اختر نوع الحساب</option>
+                                <option value="individual">فردي</option>
+                                <option value="association">جمعية خيرية</option>
+                                <option value="volunteer">متطوع</option>
+                            </select>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="agree-terms" required>
+                            <label for="agree-terms">أوافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a></label>
+                        </div>
+                        <button type="submit" class="btn register-btn">إنشاء حساب</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="login-info">
+                <h2>لوحة تحكم شارع آمن</h2>
+                <div class="info-box">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>للجمعيات الشريكة</h3>
+                    <ul>
+                        <li>إدارة البلاغات الواردة</li>
+                        <li>تتبع حالة الأطفال</li>
+                        <li>إصدار التقارير</li>
+                        <li>إدارة الفرق الميدانية</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-users"></i>
+                    <h3>للمتطوعين</h3>
+                    <ul>
+                        <li>التسجيل في المهام التطوعية</li>
+                        <li>متابعة أنشطتهم</li>
+                        <li>الحصول على شهادات التطوع</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-user"></i>
+                    <h3>للمستخدمين الأفراد</h3>
+                    <ul>
+                        <li>تتبع البلاغات المقدمة</li>
+                        <li>متابعة التبرعات</li>
+                        <li>الحصول على تحديثات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>شارع آمن</h3>
+                    <p>منصة إلكترونية متكاملة لرصد ورعاية أطفال الشوارع وتوفير حياة كريمة لهم عبر الشراكة مع الجمعيات الأهلية والجهات الحكومية.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="report.html">الإبلاغ عن طفل</a></li>
+                        <li><a href="donate.html">التبرع</a></li>
+                        <li><a href="education.html">التعليم الرقمي</a></li>
+                        <li><a href="about.html">عن المبادرة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 شارع التحرير، القاهرة، مصر</li>
+                        <li><i class="fas fa-phone"></i> 1XXXXXX>
+                        <li><i class="fas fa-envelope"></i> info@safe-street.org</li>
+                    </ul>
+                </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 شارع آمن. جميع الحقوق محفوظة.</p>
+                <div class="footer-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">أسئلة شائعة</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Login/Register tabs
+        function openLoginTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.login-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all tab buttons
+            document.querySelectorAll('.login-tabs .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate selected tab
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                if (!email || !password) {
+                    alert('الرجاء إدخال البريد الإلكتروني وكلمة المرور');
+                    return;
+                }
+                
+                // Here you would typically send the data to your backend
+                alert('تم تسجيل الدخول بنجاح. سيتم تحويلك إلى لوحة التحكم.');
+                // window.location.href = 'dashboard.html';
+            });
+
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const phone = document.getElementById('register-phone').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('register-confirm-password').value;
+                const accountType = document.getElementById('register-type').value;
+                
+                if (!name || !email || !phone || !password || !confirmPassword || !accountType) {
+                    alert('الرجاء إكمال جميع الحقول المطلوبة');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('كلمة المرور وتأكيدها غير متطابقين');
+                    return;
+                }
+                
+                if (!document.getElementById('agree-terms').checked) {
+                    alert('يجب الموافقة على الشروط والأحكام');
+                    return;
+                }
+                
+                // Here you would typically send the data to your backend
+                alert('تم إنشاء الحساب بنجاح. يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب.');
+                openLoginTab('login');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
